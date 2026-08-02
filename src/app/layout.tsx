@@ -158,7 +158,7 @@ export default function RootLayout({
               "@type": "Organization",
               "name": "Shree Jee Industries",
               "url": "https://www.shreejeeindustries.in",
-              "logo": "https://www.shreejeeindustries.in/favicon.png",
+              "logo": "https://www.shreejeeindustries.in/favicon.ico",
             },
             {
               "@context": "https://schema.org",
