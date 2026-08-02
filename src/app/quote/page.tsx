@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Send, FileText } from "lucide-react";
+import { Send, FileText, Image as ImageIcon } from "lucide-react";
 
 export default function Quote() {
   const handleSubmit = (e: React.FormEvent) => {
@@ -12,8 +12,8 @@ export default function Quote() {
 
   return (
     <div className="bg-gray-50 min-h-screen py-10 px-4">
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12 max-w-3xl mx-auto">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
             <FileText className="h-8 w-8 text-krishna-blue" />
           </div>
@@ -23,8 +23,20 @@ export default function Quote() {
           </p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
+            className="w-full h-full min-h-[400px] lg:min-h-[600px] bg-gray-100 rounded-3xl border border-gray-200 shadow-inner flex flex-col items-center justify-center text-gray-400 p-8"
+          >
+            <ImageIcon className="h-20 w-20 mb-4 opacity-50 text-krishna-blue" />
+            <span className="font-bold text-xl text-gray-500 mb-2">Request Quote Photo</span>
+            <span className="text-sm text-center">Showcase your support team or a happy client here.</span>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="bg-white rounded-3xl shadow-lg border border-gray-100 p-8 md:p-12"
@@ -133,6 +145,7 @@ export default function Quote() {
             </button>
           </form>
         </motion.div>
+        </div>
       </div>
     </div>
   );

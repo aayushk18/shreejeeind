@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, MessageCircle, Image as ImageIcon } from "lucide-react";
 
 const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -154,8 +154,15 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="h-full min-h-[400px] rounded-3xl overflow-hidden shadow-lg border-4 border-white"
+            className="flex flex-col gap-6 h-full"
           >
+            {/* Factory Photo Placeholder */}
+            <div className="w-full h-64 shrink-0 bg-gray-100 rounded-3xl border border-gray-200 shadow-inner flex flex-col items-center justify-center text-gray-400">
+               <ImageIcon className="h-16 w-16 mb-2 opacity-50 text-krishna-blue" />
+               <span className="font-medium text-gray-500">Factory Photo</span>
+            </div>
+
+            <div className="flex-1 min-h-[400px] rounded-3xl overflow-hidden shadow-lg border-4 border-white">
             {/* Embedded Google Map pointing to Sector 63, Noida */}
             <iframe
 
@@ -169,6 +176,7 @@ export default function Contact() {
               referrerPolicy="no-referrer-when-downgrade"
               title="Shree Jee Industries Location"
             ></iframe>
+            </div>
           </motion.div>
 
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Download, PackageOpen, Layers } from "lucide-react";
+import { Download, PackageOpen, Layers, Image as ImageIcon } from "lucide-react";
 
 export default function Products() {
   const products = [
@@ -50,16 +50,23 @@ export default function Products() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.2 }}
-              className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow relative overflow-hidden"
+              className="bg-white rounded-3xl shadow-sm border border-gray-100 hover:shadow-lg transition-shadow relative overflow-hidden flex flex-col"
             >
               {/* Decorative background shape */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-krishna-blue/5 to-transparent rounded-bl-full"></div>
+              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-krishna-blue/5 to-transparent rounded-bl-full z-0 pointer-events-none"></div>
               
-              <div className="mb-4 bg-orange-50 w-20 h-20 rounded-2xl flex items-center justify-center relative z-10">
-                {product.icon}
+              {/* Product Photo Placeholder */}
+              <div className="w-full h-64 bg-gray-100 flex flex-col items-center justify-center text-gray-400 border-b border-gray-100 relative z-10">
+                <ImageIcon className="h-12 w-12 mb-2 opacity-50 text-krishna-blue" />
+                <span className="font-medium text-gray-500">Product Photo</span>
               </div>
-              
-              <h2 className="text-3xl font-bold text-krishna-blue mb-4">{product.title}</h2>
+
+              <div className="p-6 md:p-8 relative z-10 flex-1 flex flex-col">
+                <div className="mb-4 bg-orange-50 w-20 h-20 rounded-2xl flex items-center justify-center">
+                  {product.icon}
+                </div>
+                
+                <h2 className="text-3xl font-bold text-krishna-blue mb-4">{product.title}</h2>
               <p className="text-lg text-gray-600 mb-4 leading-relaxed">
                 {product.description}
               </p>
@@ -76,9 +83,10 @@ export default function Products() {
                 </ul>
               </div>
               
-              <div className="bg-gray-50 p-4 rounded-xl border border-gray-100">
+              <div className="bg-gray-50 p-4 rounded-xl border border-gray-100 mt-auto">
                 <span className="font-semibold text-gray-900">Specifications:</span>{" "}
                 <span className="text-gray-600">{product.specs}</span>
+              </div>
               </div>
             </motion.div>
           ))}

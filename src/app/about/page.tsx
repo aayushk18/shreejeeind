@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Target, MapPin, Award } from "lucide-react";
+import { Target, MapPin, Award, Image as ImageIcon } from "lucide-react";
 import Link from "next/link";
 
 export default function About() {
@@ -37,12 +37,12 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative h-96 bg-gray-100 rounded-2xl overflow-hidden border border-gray-200 flex items-center justify-center shadow-inner"
+            className="relative h-96 bg-gray-100 rounded-2xl overflow-hidden border border-gray-200 flex items-center justify-center shadow-inner text-gray-400"
           >
             {/* Placeholder for factory image */}
-            <div className="text-gray-400 flex flex-col items-center">
-              <Award className="h-16 w-16 mb-4 text-saffron opacity-50" />
-              <span className="font-medium text-lg">Manufacturing Excellence</span>
+            <div className="flex flex-col items-center">
+              <ImageIcon className="h-16 w-16 mb-4 opacity-50 text-krishna-blue" />
+              <span className="font-medium text-lg text-gray-500">Manufacturing Excellence Photo</span>
             </div>
           </motion.div>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Factory, ShieldCheck, Box, BadgeIndianRupee, Clock } from "lucide-react";
+import { Factory, ShieldCheck, Box, BadgeIndianRupee, Clock, Image as ImageIcon } from "lucide-react";
 
 export default function WhyChooseUs() {
   const reasons = [
@@ -55,13 +55,18 @@ export default function WhyChooseUs() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6 }}
-              className={`flex flex-col ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-4 md:gap-8 bg-white rounded-3xl p-5 md:p-8 shadow-sm border border-gray-100 hover:shadow-md transition-shadow`}
+              className={`flex flex-col ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-6 md:gap-12 bg-white rounded-3xl p-5 md:p-8 shadow-sm border border-gray-100 hover:shadow-md transition-shadow`}
             >
-              <div className="w-20 h-20 shrink-0 bg-blue-50 rounded-2xl flex items-center justify-center border border-blue-100 shadow-inner">
-                {reason.icon}
+              {/* Reason Photo Placeholder */}
+              <div className="w-full md:w-1/3 aspect-[4/3] bg-gray-100 rounded-2xl flex flex-col items-center justify-center text-gray-400 border border-gray-200 shadow-inner shrink-0">
+                <ImageIcon className="h-12 w-12 mb-2 opacity-50 text-krishna-blue" />
+                <span className="text-sm font-medium text-gray-500">Reason Photo</span>
               </div>
-              <div className={`flex-1 text-center ${index % 2 === 0 ? 'md:text-left' : 'md:text-right'}`}>
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">{reason.title}</h3>
+              <div className={`flex-1 text-center ${index % 2 === 0 ? 'md:text-left' : 'md:text-right'} flex flex-col items-center ${index % 2 === 0 ? 'md:items-start' : 'md:items-end'}`}>
+                <div className="w-16 h-16 shrink-0 bg-blue-50 rounded-2xl flex items-center justify-center border border-blue-100 shadow-inner mb-4">
+                  {reason.icon}
+                </div>
+                <h3 className="text-2xl font-bold text-krishna-blue mb-3">{reason.title}</h3>
                 <p className="text-lg text-gray-600 leading-relaxed">{reason.description}</p>
               </div>
             </motion.div>

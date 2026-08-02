@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Package, Truck, ShieldCheck, CheckCircle } from "lucide-react";
+import { Package, Truck, ShieldCheck, CheckCircle, Image as ImageIcon } from "lucide-react";
 
 export default function Home() {
   const highlights = [
@@ -76,17 +76,10 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="relative hidden lg:block"
             >
-              <div className="aspect-square bg-gradient-to-tr from-krishna-blue/10 to-saffron/10 rounded-[2rem] border border-white shadow-2xl overflow-hidden relative flex items-center justify-center p-12">
-                {/* A decorative abstract representation of paper rolls */}
-                <div className="absolute inset-0 flex items-center justify-center gap-4 rotate-12 opacity-80">
-                  <div className="w-24 h-[120%] bg-white shadow-xl rounded-full border border-gray-100"></div>
-                  <div className="w-24 h-[120%] bg-gray-50 shadow-xl rounded-full border border-gray-100 -mt-12"></div>
-                  <div className="w-24 h-[120%] bg-krishna-blue/5 shadow-xl rounded-full border border-gray-100 -mt-24"></div>
-                </div>
-                <div className="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-lg relative z-10 border border-white max-w-sm text-center">
-                  <h3 className="text-2xl font-bold text-krishna-blue mb-2">Premium Quality</h3>
-                  <p className="text-gray-600">Manufacturing top-grade corrugated materials for diverse industrial needs.</p>
-                </div>
+              <div className="aspect-square bg-gray-100 rounded-[2rem] border border-gray-200 shadow-inner overflow-hidden relative flex flex-col items-center justify-center p-12 text-gray-400">
+                <ImageIcon className="h-24 w-24 mb-4 opacity-50 text-krishna-blue" />
+                <h3 className="text-xl font-bold text-gray-500 mb-2">Photo Placeholder</h3>
+                <p className="text-sm text-gray-400 text-center">Recommended size: 800x800px</p>
               </div>
             </motion.div>
           </div>
