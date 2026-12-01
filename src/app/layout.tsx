@@ -45,7 +45,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.shreejeeindustries.in/og-image.png?v=3",
+        url: "https://www.shreejeeindustries.in/og-image.jpg",
+        secureUrl: "https://www.shreejeeindustries.in/og-image.jpg",
+        type: "image/jpeg",
         width: 1200,
         height: 630,
         alt: "Shree Jee Industries noida - Corrugated Paper Manufacturer",
